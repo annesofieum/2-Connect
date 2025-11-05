@@ -5,17 +5,266 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>Anne Sofie - Marketingkoordinator CV</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Open Sans', Arial, sans-serif;
+      background: #F8F9FA;
+      color: #222;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.95);
+      padding: 18px 5vw;
+      box-shadow: 0 2px 8px rgba(90,140,163,0.04);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #5A8CA3;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      color: #222;
+      transition: color 0.2s;
+    }
+    nav ul li:hover {
+      color: #5A8CA3;
+    }
+    .lang-switch {
+      margin-left: 32px;
+      font-size: 0.95rem;
+    }
+    .lang-switch button {
+      border: none;
+      background: none;
+      font-weight: bold;
+      color: #5A8CA3;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0 6px;
+    }
+    .lang-switch button.active {
+      text-decoration: underline;
+      color: #A3C2A4;
+    }
+    .hero {
+      background: #E4DFD7;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      padding: 44px 0;
+      border-bottom: 3px solid #A3C2A4;
+    }
+    .hero-content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .hero-text {
+      flex: 2;
+      padding: 24px;
+    }
+    .hero-text h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.3rem;
+      color: #5A8CA3;
+      margin-bottom: 12px;
+    }
+    .hero-text p {
+      font-size: 1.15rem;
+      color: #333;
+      margin-bottom: 22px;
+    }
+    .cta-btn {
+      background: #5A8CA3;
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.2s;
+      border: none;
+      display: inline-block;
+    }
+    .cta-btn:hover {
+      background: #A3C2A4;
+      color: #222;
+    }
+    .hero-img {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-img img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 80px;
+      box-shadow: 0 6px 48px rgba(90,140,163,0.20);
+      border: 4px solid #F8F9FA;
+    }
+    section {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 48px 0 32px 0;
+    }
+    section h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.6rem;
+      color: #5A8CA3;
+      margin-bottom: 16px;
+    }
+    #about ul {
+      list-style: disc;
+      margin-left: 20px;
+    }
+    .skills-grid {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .skill-card {
+      background: #fff;
+      min-width: 180px;
+      flex: 1;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(90,140,163,0.04);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: box-shadow 0.2s;
+    }
+    .skill-card:hover {
+      box-shadow: 0 6px 24px rgba(90,140,163,0.16);
+    }
+    .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      gap: 24px;
+    }
+    .portfolio-item {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(90,140,163,0.04);
+      overflow: hidden;
+      text-align: center;
+    }
+    .portfolio-item img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-bottom: 2px solid #A3C2A4;
+    }
+    .portfolio-item p {
+      padding: 12px 0 8px 0;
+      margin: 0;
+    }
+    #contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 14px;
+      max-width: 420px;
+    }
+    #contact input, 
+    #contact textarea {
+      border-radius: 7px;
+      border: 1px solid #BFD2CB;
+      font-size: 1rem;
+      padding: 10px;
+      font-family: inherit;
+    }
+    #contact button {
+      width: fit-content;
+      padding: 10px 22px;
+      border-radius: 6px;
+      background: #5A8CA3;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #contact button:hover {
+      background: #A3C2A4;
+      color: #222;
+    }
+    .social-links {
+      margin: 10px 0;
+    }
+    .social-links a {
+      display: inline-block;
+      margin-right: 16px;
+    }
+    .social-links img {
+      width: 28px;
+      height: 28px;
+    }
+    footer {
+      text-align: center;
+      padding: 18px 0;
+      background: #E4DFD7;
+      color: #5A8CA3;
+      font-size: 0.97rem;
+      margin-top: 30px;
+      border-top: 2px solid #A3C2A4;
+    }
+    @media (max-width: 900px) {
+      .hero-content {
+        flex-direction: column;
+        gap: 28px;
+      }
+      section {
+        padding: 32px 5vw 24px 5vw;
+      }
+      .skills-grid { flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      header { flex-direction: column; align-items: flex-start; padding: 16px 4vw;}
+      .logo { font-size: 1.5rem;}
+      nav ul { gap: 16px;}
+      .hero-text h1 { font-size: 1.4rem;}
+    }
+  </style>
 </head>
 <body>
   <header>
     <div class="logo">Anne Sofie</div>
     <nav>
       <ul>
-        <li class="nav-link" data-key="about">Om mig</li>
-        <li class="nav-link" data-key="portfolio">Portfolio</li>
-        <li class="nav-link" data-key="skills">Kompetencer</li>
-        <li class="nav-link" data-key="contact">Kontakt</li>
+        <li class="nav-link" data-key="about"><span data-lang="da">Om mig</span><span data-lang="en" style="display:none;">About</span></li>
+        <li class="nav-link" data-key="portfolio"><span data-lang="da">Portfolio</span><span data-lang="en" style="display:none;">Portfolio</span></li>
+        <li class="nav-link" data-key="skills"><span data-lang="da">Kompetencer</span><span data-lang="en" style="display:none;">Skills</span></li>
+        <li class="nav-link" data-key="contact"><span data-lang="da">Kontakt</span><span data-lang="en" style="display:none;">Contact</span></li>
       </ul>
       <div class="lang-switch">
         <button id="dansk" class="active">Dansk</button> | 
@@ -213,274 +462,14 @@
     document.getElementById('english').addEventListener('click', function() { setLanguage('en'); });
     // Ensure default language on load
     setLanguage('da');
+
+    // Anchor navigation scrolling
+    document.querySelectorAll('.nav-link').forEach(function(link) {
+      link.addEventListener('click', function() {
+        var key = link.getAttribute('data-key');
+        document.getElementById(key).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
   </script>
 </body>
 </html>
-/* Reset and base styles */
-body {
-  margin: 0;
-  padding: 0;
-  font-family: 'Open Sans', Arial, sans-serif;
-  background: #F8F9FA;
-  color: #222;
-}
-
-/* Header & nav */
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(255,255,255,0.95);
-  padding: 18px 5vw;
-  box-shadow: 0 2px 8px rgba(90,140,163,0.04);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-.logo {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 2rem;
-  font-weight: bold;
-  color: #5A8CA3;
-  letter-spacing: 1px;
-}
-nav ul {
-  display: flex;
-  gap: 28px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-nav ul li {
-  font-size: 1rem;
-  cursor: pointer;
-  font-weight: 600;
-  color: #222;
-  transition: color 0.2s;
-}
-nav ul li:hover {
-  color: #5A8CA3;
-}
-.lang-switch {
-  margin-left: 32px;
-  font-size: 0.95rem;
-}
-.lang-switch button {
-  border: none;
-  background: none;
-  font-weight: bold;
-  color: #5A8CA3;
-  cursor: pointer;
-  font-size: 1rem;
-  padding: 0 6px;
-}
-.lang-switch button.active {
-  text-decoration: underline;
-  color: #A3C2A4;
-}
-
-/* Hero */
-.hero {
-  background: #E4DFD7;
-  min-height: 340px;
-  display: flex;
-  align-items: center;
-  padding: 44px 0;
-  border-bottom: 3px solid #A3C2A4;
-}
-.hero-content {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  max-width: 1000px;
-  margin: 0 auto;
-  width: 100%;
-}
-.hero-text {
-  flex: 2;
-  padding: 24px;
-}
-.hero-text h1 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 2.3rem;
-  color: #5A8CA3;
-  margin-bottom: 12px;
-}
-.hero-text p {
-  font-size: 1.15rem;
-  color: #333;
-  margin-bottom: 22px;
-}
-.cta-btn {
-  background: #5A8CA3;
-  color: #fff;
-  padding: 12px 30px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 600;
-  transition: background 0.2s;
-  border: none;
-  display: inline-block;
-}
-.cta-btn:hover {
-  background: #A3C2A4;
-  color: #222;
-}
-.hero-img {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-.hero-img img {
-  width: 160px;
-  height: 160px;
-  object-fit: cover;
-  border-radius: 80px;
-  box-shadow: 0 6px 48px rgba(90,140,163,0.20);
-  border: 4px solid #F8F9FA;
-}
-
-/* Sections */
-section {
-  max-width: 950px;
-  margin: 0 auto;
-  padding: 48px 0 32px 0;
-}
-section h2 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.6rem;
-  color: #5A8CA3;
-  margin-bottom: 16px;
-}
-
-/* About */
-#about ul {
-  list-style: disc;
-  margin-left: 20px;
-}
-
-/* Skills grid */
-.skills-grid {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-.skill-card {
-  background: #fff;
-  min-width: 180px;
-  flex: 1;
-  margin-bottom: 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(90,140,163,0.04);
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: box-shadow 0.2s;
-}
-.skill-card:hover {
-  box-shadow: 0 6px 24px rgba(90,140,163,0.16);
-}
-.skill-icon {
-  font-size: 2rem;
-  margin-bottom: 8px;
-}
-
-/* Portfolio */
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 24px;
-}
-.portfolio-item {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(90,140,163,0.04);
-  overflow: hidden;
-  text-align: center;
-}
-.portfolio-item img {
-  width: 100%;
-  height: 170px;
-  object-fit: cover;
-  border-bottom: 2px solid #A3C2A4;
-}
-.portfolio-item p {
-  padding: 12px 0 8px 0;
-  margin: 0;
-}
-
-/* Contact */
-#contact form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-bottom: 14px;
-  max-width: 420px;
-}
-#contact input, 
-#contact textarea {
-  border-radius: 7px;
-  border: 1px solid #BFD2CB;
-  font-size: 1rem;
-  padding: 10px;
-  font-family: inherit;
-}
-#contact button {
-  width: fit-content;
-  padding: 10px 22px;
-  border-radius: 6px;
-  background: #5A8CA3;
-  color: #fff;
-  font-weight: bold;
-  border: none;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-#contact button:hover {
-  background: #A3C2A4;
-  color: #222;
-}
-
-.social-links {
-  margin: 10px 0;
-}
-.social-links a {
-  display: inline-block;
-  margin-right: 16px;
-}
-.social-links img {
-  width: 28px;
-  height: 28px;
-}
-
-footer {
-  text-align: center;
-  padding: 18px 0;
-  background: #E4DFD7;
-  color: #5A8CA3;
-  font-size: 0.97rem;
-  margin-top: 30px;
-  border-top: 2px solid #A3C2A4;
-}
-
-/* Responsive */
-@media (max-width: 900px) {
-  .hero-content {
-    flex-direction: column;
-    gap: 28px;
-  }
-  section {
-    padding: 32px 5vw 24px 5vw;
-  }
-  .skills-grid { flex-direction: column; }
-}
-
-@media (max-width: 600px) {
-  header { flex-direction: column; align-items: flex-start; padding: 16px 4vw;}
-  .logo { font-size: 1.5rem;}
-  nav ul { gap: 16px;}
-  .hero-text h1 { font-size: 1.4rem;}
-}
