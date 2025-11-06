@@ -10,47 +10,56 @@
       margin: 0;
       padding: 0;
       font-family: 'Open Sans', Arial, sans-serif;
-      background: #F8F9FA;
+      background: #FAFAFA;
       color: #222;
     }
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255,255,255,0.95);
-      padding: 18px 5vw;
-      box-shadow: 0 2px 8px rgba(90,140,163,0.04);
+      background: #fff;
+      padding: 22px 5vw 10px 5vw;
+      box-shadow: 0 2px 16px rgba(90,140,163,0.08);
       position: sticky;
       top: 0;
       z-index: 10;
     }
     .logo {
       font-family: 'Montserrat', sans-serif;
-      font-size: 2rem;
+      font-size: 2.4rem;
       font-weight: bold;
-      color: #5A8CA3;
-      letter-spacing: 1px;
+      color: #334;
+      letter-spacing: 2px;
     }
     nav ul {
       display: flex;
-      gap: 28px;
+      gap: 31px;
       list-style: none;
       margin: 0;
       padding: 0;
     }
     nav ul li {
-      font-size: 1rem;
+      font-size: 1.05rem;
       cursor: pointer;
       font-weight: 600;
       color: #222;
       transition: color 0.2s;
+      position: relative;
     }
-    nav ul li:hover {
-      color: #5A8CA3;
+    nav ul li:hover::after {
+      content: "";
+      display: block;
+      width: 110%;
+      margin: 0 auto;
+      border-bottom: 2px solid #5A8CA3;
+      border-radius: 1px;
+    }
+    nav ul li span {
+      padding: 2px 0;
     }
     .lang-switch {
       margin-left: 32px;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
     .lang-switch button {
       border: none;
@@ -59,200 +68,321 @@
       color: #5A8CA3;
       cursor: pointer;
       font-size: 1rem;
-      padding: 0 6px;
+      padding: 0 7px;
     }
     .lang-switch button.active {
       text-decoration: underline;
       color: #A3C2A4;
     }
+
+    /* Editorial Hero */
     .hero {
-      background: #E4DFD7;
-      min-height: 340px;
+      min-height: 78vh;
+      background: linear-gradient(120deg, #f0f4f3 60%, #E4DFD7 100%);
       display: flex;
       align-items: center;
-      padding: 44px 0;
-      border-bottom: 3px solid #A3C2A4;
+      border-bottom: 4px solid #A3C2A4;
+      padding-top: 30px;
     }
     .hero-content {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      max-width: 1000px;
-      margin: 0 auto;
       width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 40px;
     }
     .hero-text {
-      flex: 2;
-      padding: 24px;
+      flex: 4;
+      text-align: left;
+      padding-right: 5vw;
     }
     .hero-text h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 2.3rem;
-      color: #5A8CA3;
-      margin-bottom: 12px;
+      font-family: 'Montserrat', serif;
+      font-size: 3rem;
+      color: #222;
+      font-weight: 700;
+      margin-bottom: 22px;
+      line-height: 1.2;
+      letter-spacing: -1px;
     }
     .hero-text p {
-      font-size: 1.15rem;
-      color: #333;
-      margin-bottom: 22px;
+      font-size: 1.35rem;
+      color: #4c5560;
+      margin-bottom: 30px;
+      line-height: 1.5;
+      max-width: 520px;
     }
     .cta-btn {
       background: #5A8CA3;
       color: #fff;
-      padding: 12px 30px;
-      border-radius: 6px;
+      padding: 14px 36px;
+      border-radius: 7px;
       text-decoration: none;
-      font-size: 1rem;
+      font-size: 1.08rem;
       font-weight: 600;
-      transition: background 0.2s;
+      transition: background 0.16s;
       border: none;
       display: inline-block;
+      margin-top: 6px;
+      box-shadow: 0 2px 12px rgba(90,140,163,0.07);
     }
     .cta-btn:hover {
-      background: #A3C2A4;
-      color: #222;
+      background: #334;
+      color: #fff;
     }
     .hero-img {
-      flex: 1;
+      flex: 2;
       display: flex;
       justify-content: center;
+      align-items: center;
     }
     .hero-img img {
-      width: 160px;
-      height: 160px;
+      width: 210px;
+      height: 210px;
       object-fit: cover;
-      border-radius: 80px;
-      box-shadow: 0 6px 48px rgba(90,140,163,0.20);
-      border: 4px solid #F8F9FA;
+      border-radius: 115px;
+      box-shadow: 0 7px 40px rgba(90,140,163,0.18), 0 0 0 8px #fafafa;
+      border: 0;
     }
+
     section {
-      max-width: 950px;
+      max-width: 1150px;
       margin: 0 auto;
-      padding: 48px 0 32px 0;
+      padding: 64px 0 54px 0;
+      position: relative;
     }
     section h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.6rem;
+      font-family: 'Montserrat', serif;
+      font-size: 2rem;
+      font-weight: 700;
       color: #5A8CA3;
+      margin-bottom: 24px;
+      margin-top: 0;
+      line-height: 1.22;
+      letter-spacing: -0.5px;
+    }
+
+    /* Editorial About */
+    #about {
+      display: flex;
+      align-items: flex-start;
+      gap: 48px;
+      flex-wrap: wrap;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 2px 16px rgba(90,140,163,0.05);
+      padding: 55px 3vw 30px 3vw;
+      margin-bottom: 36px;
+    }
+    #about .about-img {
+      flex: 1;
+      min-width: 180px;
+      max-width: 260px;
+    }
+    #about .about-img img {
+      width: 100%;
+      border-radius: 13px;
+      box-shadow: 0 4px 16px rgba(90,140,163,0.05);
       margin-bottom: 16px;
+    }
+    #about .about-text {
+      flex: 2;
+      min-width: 210px;
     }
     #about ul {
       list-style: disc;
-      margin-left: 20px;
+      padding-left: 20px;
+      margin-bottom: 0;
+      color: #334;
+      font-size: 1.08rem;
     }
+    #about ul li {
+      margin-bottom: 6px;
+    }
+
+    /* Editorial Skills */
     .skills-grid {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+      gap: 36px;
     }
     .skill-card {
       background: #fff;
-      min-width: 180px;
-      flex: 1;
-      margin-bottom: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 12px rgba(90,140,163,0.04);
-      padding: 22px;
+      border-radius: 15px;
+      box-shadow: 0 2px 12px rgba(90,140,163,0.09);
+      padding: 29px 18px 22px 18px;
+      text-align: center;
+      transition: box-shadow 0.2s, transform 0.2s;
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: box-shadow 0.2s;
     }
     .skill-card:hover {
-      box-shadow: 0 6px 24px rgba(90,140,163,0.16);
+      box-shadow: 0 6px 32px rgba(90,140,163,0.1);
+      transform: translateY(-1px) scale(1.025);
     }
     .skill-icon {
-      font-size: 2rem;
-      margin-bottom: 8px;
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+      color: #5A8CA3;
+    }
+    .skill-card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.13rem;
+      color: #334;
+      font-weight: 700;
+    }
+    .skill-card p {
+      color: #4c5560;
+      font-size: 1rem;
+      margin-bottom: 0;
+    }
+
+    /* Editorial Portfolio */
+    #portfolio {
+      background: #F5F7F7;
+      border-radius: 18px;
+      padding-top: 54px;
+      padding-bottom: 46px;
+      box-shadow: 0 2px 16px rgba(90,140,163,0.04);
+      margin-top: 25px;
+      margin-bottom: 22px;
     }
     .portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+      gap: 28px;
+      margin-top: 18px;
     }
     .portfolio-item {
       background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(90,140,163,0.04);
+      border-radius: 17px;
+      box-shadow: 0 2px 10px rgba(90,140,163,0.06);
       overflow: hidden;
-      text-align: center;
+      text-align: left;
+      transition: box-shadow 0.18s, transform 0.18s;
+      cursor: pointer;
+    }
+    .portfolio-item:hover {
+      box-shadow: 0 7px 34px rgba(90,140,163,0.13);
+      transform: translateY(-1px) scale(1.018);
     }
     .portfolio-item img {
       width: 100%;
-      height: 170px;
+      height: 220px;
       object-fit: cover;
-      border-bottom: 2px solid #A3C2A4;
+      filter: grayscale(8%);
+      transition: filter 0.2s;
+    }
+    .portfolio-item:hover img {
+      filter: none;
     }
     .portfolio-item p {
-      padding: 12px 0 8px 0;
+      padding: 18px 18px 13px 18px;
       margin: 0;
+      font-size: 1.09rem;
+      color: #222;
+      background: none;
+    }
+
+    /* Contact */
+    #contact {
+      background: #EFEFEF;
+      border-radius: 18px;
+      box-shadow: 0 2px 16px rgba(90,140,163,0.04);
+      padding: 60px 3vw 39px 3vw;
+      margin-top: 36px;
+      margin-bottom: 26px;
     }
     #contact form {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-bottom: 14px;
-      max-width: 420px;
+      gap: 16px;
+      margin-bottom: 18px;
+      max-width: 430px;
     }
     #contact input, 
     #contact textarea {
       border-radius: 7px;
       border: 1px solid #BFD2CB;
-      font-size: 1rem;
-      padding: 10px;
+      font-size: 1.07rem;
+      padding: 13px;
       font-family: inherit;
+      outline: none;
+      transition: border 0.15s;
+    }
+    #contact input:focus, #contact textarea:focus {
+      border: 1.5px solid #5A8CA3;
     }
     #contact button {
       width: fit-content;
-      padding: 10px 22px;
-      border-radius: 6px;
+      padding: 13px 26px;
+      border-radius: 8px;
       background: #5A8CA3;
       color: #fff;
       font-weight: bold;
       border: none;
-      font-size: 1rem;
+      font-size: 1.09rem;
       cursor: pointer;
       transition: background 0.2s;
+      box-shadow: 0 2px 12px rgba(90,140,163,0.09);
     }
     #contact button:hover {
       background: #A3C2A4;
       color: #222;
     }
+    #contact p {
+      font-size: 1.02rem;
+      color: #334;
+      margin-top: 10px;
+      margin-bottom: 2px;
+    }
     .social-links {
-      margin: 10px 0;
+      margin: 12px 0 2px 0;
     }
     .social-links a {
       display: inline-block;
-      margin-right: 16px;
+      margin-right: 21px;
+      vertical-align: middle;
     }
     .social-links img {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
     }
     footer {
       text-align: center;
-      padding: 18px 0;
+      padding: 22px 0;
       background: #E4DFD7;
       color: #5A8CA3;
-      font-size: 0.97rem;
-      margin-top: 30px;
+      font-size: 1.02rem;
+      margin-top: 31px;
       border-top: 2px solid #A3C2A4;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 1050px) {
       .hero-content {
         flex-direction: column;
-        gap: 28px;
+        gap: 30px;
+        padding-left: 4vw;
+        padding-right: 4vw;
       }
-      section {
-        padding: 32px 5vw 24px 5vw;
+      .hero-img img {
+        margin-top: 12px;
+        margin-bottom: 5px;
       }
-      .skills-grid { flex-direction: column; }
+      #about {
+        flex-direction: column;
+        padding-left: 5vw;
+        padding-right: 5vw;
+      }
     }
-    @media (max-width: 600px) {
-      header { flex-direction: column; align-items: flex-start; padding: 16px 4vw;}
-      .logo { font-size: 1.5rem;}
-      nav ul { gap: 16px;}
-      .hero-text h1 { font-size: 1.4rem;}
+    @media (max-width: 700px) {
+      header { flex-direction: column; align-items: flex-start; padding: 12px 4vw 8px 4vw; }
+      .logo { font-size: 1.55rem;}
+      nav ul { gap: 14px; }
+      .hero-text h1 { font-size: 1.7rem;}
+      section { padding-left: 2vw; padding-right: 2vw;}
     }
   </style>
 </head>
@@ -278,12 +408,18 @@
       <div class="hero-content">
         <div class="hero-text" data-lang="da">
           <h1>Kreativ Marketingkoordinator med grafisk sans</h1>
-          <p>Bringer visuel styrke og kreativitet til moderne brands.</p>
+          <p>
+            Bringer visuel styrke og kreativitet til moderne brands.<br>
+            Redigeret til at matche 2-Connects atmosfære med internationalt udsyn og designfølsomhed.
+          </p>
           <a href="#contact" class="cta-btn">Kontakt mig</a>
         </div>
         <div class="hero-text" data-lang="en" style="display:none;">
           <h1>Creative Marketing Coordinator with Graphic Flair</h1>
-          <p>Bringing visual strength and creativity to modern brands.</p>
+          <p>
+            Bringing visual strength and creativity to modern brands.<br>
+            Edited to reflect 2-Connect's international scope and design sensibility.
+          </p>
           <a href="#contact" class="cta-btn">Contact Me</a>
         </div>
         <div class="hero-img">
@@ -294,28 +430,33 @@
     </section>
     <!-- About Section -->
     <section id="about">
-      <div data-lang="da">
+      <div class="about-img">
+        <img src="profile-detail.jpg" alt="About Anne Sofie" />
+      </div>
+      <div class="about-text" data-lang="da">
         <h2>Om mig</h2>
         <p>
-          Jeg er en marketingkoordinator med stærke grafiske kompetencer, passion for visuel kommunikation og flair for kreativ content produktion.  
+          Jeg er marketingkoordinator med stærke grafiske kompetencer, passion for visuel kommunikation og flair for kreativ content produktion.  
           Jeg trives med mange bolde i luften og har erfaring fra både online og offline kampagner.
         </p>
         <ul>
-          <li>Erfaren med Adobe Creative Suite</li>
+          <li>Erfaren med Adobe Creative Suite og digital/print design</li>
           <li>Struktureret, idérig og engageret</li>
           <li>Teamplayer med international mindset</li>
+          <li>Trives med ansvar for koordinering og event management</li>
         </ul>
       </div>
-      <div data-lang="en" style="display:none;">
+      <div class="about-text" data-lang="en" style="display:none;">
         <h2>About</h2>
         <p>
           I am a marketing coordinator with strong graphic skills, a passion for visual communication, and a flair for creative content production.  
           I thrive juggling many tasks and have experience from both online and offline campaigns.
         </p>
         <ul>
-          <li>Experienced with Adobe Creative Suite</li>
+          <li>Experienced with Adobe Creative Suite and digital/print design</li>
           <li>Structured, creative, and dedicated</li>
           <li>Team player with an international mindset</li>
+          <li>Skilled in coordination and event management</li>
         </ul>
       </div>
     </section>
