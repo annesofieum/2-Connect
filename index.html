@@ -1,616 +1,490 @@
 <!DOCTYPE html>
 <html lang="da">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>Anne Sofie - Marketingkoordinator CV</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Anne Sofie — Marketingkoordinator / Creative Portfolio</title>
+
+  <!-- Fonts: editorial serif + neutral sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
   <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Open Sans', Arial, sans-serif;
-      background: #FAFAFA;
-      color: #222;
+    :root{
+      --bg:#fff;
+      --muted:#F6F6F6;
+      --text:#111214;
+      --muted-text:#6b7076;
+      --accent:#C59A6E; /* warm editorial accent */
+      --max-width:1200px;
+      --radius:12px;
+      --easing:cubic-bezier(.2,.9,.25,1);
     }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #fff;
-      padding: 22px 5vw 10px 5vw;
-      box-shadow: 0 2px 16px rgba(90,140,163,0.08);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .logo {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 2.4rem;
-      font-weight: bold;
-      color: #334;
-      letter-spacing: 2px;
-    }
-    nav ul {
-      display: flex;
-      gap: 31px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    nav ul li {
-      font-size: 1.05rem;
-      cursor: pointer;
-      font-weight: 600;
-      color: #222;
-      transition: color 0.2s;
-      position: relative;
-    }
-    nav ul li:hover::after {
-      content: "";
-      display: block;
-      width: 110%;
-      margin: 0 auto;
-      border-bottom: 2px solid #5A8CA3;
-      border-radius: 1px;
-    }
-    nav ul li span {
-      padding: 2px 0;
-    }
-    .lang-switch {
-      margin-left: 32px;
-      font-size: 1rem;
-    }
-    .lang-switch button {
-      border: none;
-      background: none;
-      font-weight: bold;
-      color: #5A8CA3;
-      cursor: pointer;
-      font-size: 1rem;
-      padding: 0 7px;
-    }
-    .lang-switch button.active {
-      text-decoration: underline;
-      color: #A3C2A4;
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-font-feature-settings: "kern";
     }
 
-    /* Editorial Hero */
-    .hero {
-      min-height: 78vh;
-      background: linear-gradient(120deg, #f0f4f3 60%, #E4DFD7 100%);
-      display: flex;
-      align-items: center;
-      border-bottom: 4px solid #A3C2A4;
-      padding-top: 30px;
+    /* Header */
+    header{
+      position:fixed;
+      inset:0 auto auto 0;
+      left:0;
+      right:0;
+      top:0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:20px 6vw;
+      background:rgba(255,255,255,0.7);
+      backdrop-filter: blur(6px);
+      z-index:40;
+      border-bottom:1px solid rgba(17,18,20,0.04);
     }
-    .hero-content {
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 40px;
+    .brand{
+      font-family:"Playfair Display", serif;
+      font-weight:700;
+      font-size:1.25rem;
+      color:var(--text);
+      letter-spacing:0.6px;
     }
-    .hero-text {
-      flex: 4;
-      text-align: left;
-      padding-right: 5vw;
+    nav{
+      display:flex;
+      align-items:center;
+      gap:28px;
     }
-    .hero-text h1 {
-      font-family: 'Montserrat', serif;
-      font-size: 3rem;
-      color: #222;
-      font-weight: 700;
-      margin-bottom: 22px;
-      line-height: 1.2;
-      letter-spacing: -1px;
+    nav .links{display:flex; gap:22px; align-items:center;}
+    nav .links button{
+      background:none;
+      border:0;
+      color:var(--muted-text);
+      font-weight:600;
+      cursor:pointer;
+      padding:6px 0;
+      font-size:0.95rem;
+      transition:color .18s var(--easing), transform .18s var(--easing);
     }
-    .hero-text p {
-      font-size: 1.35rem;
-      color: #4c5560;
-      margin-bottom: 30px;
-      line-height: 1.5;
-      max-width: 520px;
-    }
-    .cta-btn {
-      background: #5A8CA3;
-      color: #fff;
-      padding: 14px 36px;
-      border-radius: 7px;
-      text-decoration: none;
-      font-size: 1.08rem;
-      font-weight: 600;
-      transition: background 0.16s;
-      border: none;
-      display: inline-block;
-      margin-top: 6px;
-      box-shadow: 0 2px 12px rgba(90,140,163,0.07);
-    }
-    .cta-btn:hover {
-      background: #334;
-      color: #fff;
-    }
-    .hero-img {
-      flex: 2;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .hero-img img {
-      width: 210px;
-      height: 210px;
-      object-fit: cover;
-      border-radius: 115px;
-      box-shadow: 0 7px 40px rgba(90,140,163,0.18), 0 0 0 8px #fafafa;
-      border: 0;
-    }
+    nav .links button:hover{color:var(--text); transform:translateY(-1px)}
+    .lang-switch{margin-left:14px; font-weight:700; color:var(--muted-text); font-size:0.95rem}
+    .lang-switch button{background:none;border:0;cursor:pointer;color:var(--muted-text);padding:4px 8px}
+    .lang-switch button.active{color:var(--accent); text-decoration:underline}
 
-    section {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 64px 0 54px 0;
-      position: relative;
-    }
-    section h2 {
-      font-family: 'Montserrat', serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: #5A8CA3;
-      margin-bottom: 24px;
-      margin-top: 0;
-      line-height: 1.22;
-      letter-spacing: -0.5px;
-    }
+    /* Page container */
+    .container{max-width:var(--max-width); margin:0 auto; padding:140px 6vw 80px;}
 
-    /* Editorial About */
-    #about {
-      display: flex;
-      align-items: flex-start;
-      gap: 48px;
-      flex-wrap: wrap;
-      background: #fff;
-      border-radius: 18px;
-      box-shadow: 0 2px 16px rgba(90,140,163,0.05);
-      padding: 55px 3vw 30px 3vw;
-      margin-bottom: 36px;
-    }
-    #about .about-img {
-      flex: 1;
-      min-width: 180px;
-      max-width: 260px;
-    }
-    #about .about-img img {
-      width: 100%;
-      border-radius: 13px;
-      box-shadow: 0 4px 16px rgba(90,140,163,0.05);
-      margin-bottom: 16px;
-    }
-    #about .about-text {
-      flex: 2;
-      min-width: 210px;
-    }
-    #about ul {
-      list-style: disc;
-      padding-left: 20px;
-      margin-bottom: 0;
-      color: #334;
-      font-size: 1.08rem;
-    }
-    #about ul li {
-      margin-bottom: 6px;
-    }
+/* HERO - editorial large */
+.hero{
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  gap:48px;
+  align-items:center;
+  min-height:66vh;
+  position:relative;
+}
+.hero .intro{
+  max-width:760px;
+  align-self:center;
+}
+.hero h1{
+  font-family:"Playfair Display", serif;
+  font-weight:700;
+  font-size: clamp(2.4rem, 6.5vw, 4rem);
+  margin:0 0 18px 0;
+  line-height:1.02;
+  color:var(--text);
+  letter-spacing:-1px;
+}
+.hero p.lead{
+  font-size:1.05rem;
+  color:var(--muted-text);
+  max-width:62ch;
+  margin:0 0 26px 0;
+}
+.cta-row{display:flex; gap:18px; align-items:center;}
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--text); color:#fff; text-decoration:none;
+  padding:12px 18px; border-radius:10px; font-weight:600;
+  box-shadow: 0 8px 30px rgba(15,15,15,0.06);
+  transition:transform .18s var(--easing), box-shadow .18s var(--easing); 
+}
+.btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(17,18,20,0.06)}
+.btn:hover{transform:translateY(-3px); box-shadow:0 14px 40px rgba(15,15,15,0.08)}
 
-    /* Editorial Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-      gap: 36px;
-    }
-    .skill-card {
-      background: #fff;
-      border-radius: 15px;
-      box-shadow: 0 2px 12px rgba(90,140,163,0.09);
-      padding: 29px 18px 22px 18px;
-      text-align: center;
-      transition: box-shadow 0.2s, transform 0.2s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .skill-card:hover {
-      box-shadow: 0 6px 32px rgba(90,140,163,0.1);
-      transform: translateY(-1px) scale(1.025);
-    }
-    .skill-icon {
-      font-size: 2.6rem;
-      margin-bottom: 12px;
-      color: #5A8CA3;
-    }
-    .skill-card h3 {
-      margin-top: 0;
-      margin-bottom: 10px;
-      font-size: 1.13rem;
-      color: #334;
-      font-weight: 700;
-    }
-    .skill-card p {
-      color: #4c5560;
-      font-size: 1rem;
-      margin-bottom: 0;
-    }
+.hero-figure{
+  position:relative;
+  align-self:start;
+  display:flex;
+  justify-content:center;
+  margin-top:12px;
+}
+.hero-figure .profile{
+  width:380px;
+  max-width:78%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-radius:18px;
+  box-shadow: 0 30px 80px rgba(12,12,12,0.12);
+  transform:translateY(6px) rotate(-1deg);
+  border:6px solid var(--bg);
+  display:block;
+}
 
-    /* Editorial Portfolio */
-    #portfolio {
-      background: #F5F7F7;
-      border-radius: 18px;
-      padding-top: 54px;
-      padding-bottom: 46px;
-      box-shadow: 0 2px 16px rgba(90,140,163,0.04);
-      margin-top: 25px;
-      margin-bottom: 22px;
-    }
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
-      gap: 28px;
-      margin-top: 18px;
-    }
-    .portfolio-item {
-      background: #fff;
-      border-radius: 17px;
-      box-shadow: 0 2px 10px rgba(90,140,163,0.06);
-      overflow: hidden;
-      text-align: left;
-      transition: box-shadow 0.18s, transform 0.18s;
-      cursor: pointer;
-    }
-    .portfolio-item:hover {
-      box-shadow: 0 7px 34px rgba(90,140,163,0.13);
-      transform: translateY(-1px) scale(1.018);
-    }
-    .portfolio-item img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      filter: grayscale(8%);
-      transition: filter 0.2s;
-    }
-    .portfolio-item:hover img {
-      filter: none;
-    }
-    .portfolio-item p {
-      padding: 18px 18px 13px 18px;
-      margin: 0;
-      font-size: 1.09rem;
-      color: #222;
-      background: none;
-    }
+/* About block - asymmetric editorial card */
+.about{
+  margin-top:36px;
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  gap:36px;
+  align-items:start;
+}
+.about-card{
+  background:linear-gradient(180deg,#fff 0%, #FBFBFB 100%);
+  border-radius:18px;
+  padding:36px;
+  box-shadow: 0 20px 60px rgba(13,13,13,0.04);
+}
+.about-figure{
+  margin-top:-70px;
+  display:flex;
+  justify-content:center;
+}
+.about-figure img{
+  width:320px; max-width:92%;
+  border-radius:14px;
+  box-shadow: 0 18px 40px rgba(12,12,12,0.08);
+  transform:rotate(1deg);
+}
 
-    /* Contact */
-    #contact {
-      background: #EFEFEF;
-      border-radius: 18px;
-      box-shadow: 0 2px 16px rgba(90,140,163,0.04);
-      padding: 60px 3vw 39px 3vw;
-      margin-top: 36px;
-      margin-bottom: 26px;
-    }
-    #contact form {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 18px;
-      max-width: 430px;
-    }
-    #contact input, 
-    #contact textarea {
-      border-radius: 7px;
-      border: 1px solid #BFD2CB;
-      font-size: 1.07rem;
-      padding: 13px;
-      font-family: inherit;
-      outline: none;
-      transition: border 0.15s;
-    }
-    #contact input:focus, #contact textarea:focus {
-      border: 1.5px solid #5A8CA3;
-    }
-    #contact button {
-      width: fit-content;
-      padding: 13px 26px;
-      border-radius: 8px;
-      background: #5A8CA3;
-      color: #fff;
-      font-weight: bold;
-      border: none;
-      font-size: 1.09rem;
-      cursor: pointer;
-      transition: background 0.2s;
-      box-shadow: 0 2px 12px rgba(90,140,163,0.09);
-    }
-    #contact button:hover {
-      background: #A3C2A4;
-      color: #222;
-    }
-    #contact p {
-      font-size: 1.02rem;
-      color: #334;
-      margin-top: 10px;
-      margin-bottom: 2px;
-    }
-    .social-links {
-      margin: 12px 0 2px 0;
-    }
-    .social-links a {
-      display: inline-block;
-      margin-right: 21px;
-      vertical-align: middle;
-    }
-    .social-links img {
-      width: 30px;
-      height: 30px;
-    }
-    footer {
-      text-align: center;
-      padding: 22px 0;
-      background: #E4DFD7;
-      color: #5A8CA3;
-      font-size: 1.02rem;
-      margin-top: 31px;
-      border-top: 2px solid #A3C2A4;
-    }
-    @media (max-width: 1050px) {
-      .hero-content {
-        flex-direction: column;
-        gap: 30px;
-        padding-left: 4vw;
-        padding-right: 4vw;
-      }
-      .hero-img img {
-        margin-top: 12px;
-        margin-bottom: 5px;
-      }
-      #about {
-        flex-direction: column;
-        padding-left: 5vw;
-        padding-right: 5vw;
-      }
-    }
-    @media (max-width: 700px) {
-      header { flex-direction: column; align-items: flex-start; padding: 12px 4vw 8px 4vw; }
-      .logo { font-size: 1.55rem;}
-      nav ul { gap: 14px; }
-      .hero-text h1 { font-size: 1.7rem;}
-      section { padding-left: 2vw; padding-right: 2vw;}
-    }
+/* Skills - editorial badges */
+.skills-grid{
+  display:flex;
+  gap:18px;
+  margin-top:22px;
+  flex-wrap:wrap;
+}
+.skill-pill{
+  background:#fff;
+  border-radius:12px;
+  padding:14px 18px;
+  box-shadow: 0 6px 26px rgba(12,12,12,0.04);
+  min-width:180px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.skill-pill h4{margin:0;font-size:1rem;color:var(--text);font-weight:700}
+.skill-pill p{margin:0;color:var(--muted-text);font-size:0.96rem}
+
+/* Portfolio - editorial large tiles */
+.portfolio{
+  margin-top:46px;
+}
+.portfolio-grid{
+  display:grid;
+  grid-template-columns: repeat(3,1fr);
+  grid-auto-rows: 220px;
+  gap:22px;
+}
+.portfolio-item{
+  position:relative;
+  overflow:hidden;
+  border-radius:14px;
+  background:#111;
+  display:block;
+  cursor:pointer;
+  transition:transform .22s var(--easing), box-shadow .22s var(--easing);
+  box-shadow: 0 8px 30px rgba(12,12,12,0.06);
+}
+.portfolio-item:hover{transform:translateY(-6px) scale(1.01); box-shadow: 0 24px 80px rgba(12,12,12,0.12)}
+.portfolio-item img{
+  width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.03);
+  transition:transform .35s var(--easing), filter .35s var(--easing);
+  filter:grayscale(8%); 
+}
+.portfolio-item:hover img{transform:scale(1.08); filter:none}
+.portfolio-caption{
+  position:absolute;
+  left:16px; bottom:16px; right:16px;
+  color:#fff; font-weight:700;
+  text-shadow: 0 6px 22px rgba(10,10,10,0.6);
+  font-size:1.05rem;
+  line-height:1.06;
+}
+/* masonry variation (some items span) */
+.portfolio-grid .span-2{grid-column:span 2; grid-row: span 2;}
+
+/* Contact block */
+.contact{
+  margin-top:56px;
+  display:flex;
+  gap:34px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+}
+.contact-card{
+  background:#fafafa;
+  padding:28px;
+  border-radius:14px;
+  box-shadow: 0 10px 40px rgba(12,12,12,0.04);
+  min-width:320px;
+  flex:1;
+}
+.contact-card form{display:flex; flex-direction:column; gap:12px}
+.contact-card input, .contact-card textarea{
+  padding:12px 14px; border-radius:8px; border:1px solid rgba(17,18,20,0.06); font-size:1rem;
+  background:white;
+}
+.contact-card button{margin-top:6px; width:fit-content; padding:10px 18px; border-radius:10px; background:var(--accent); color:#fff; border:0; font-weight:700; cursor:pointer}
+
+/* Footer */
+footer{margin-top:72px; padding:42px 6vw; text-align:center; color:var(--muted-text); font-size:0.95rem; border-top:1px solid rgba(17,18,20,0.04)}
+
+/* small screens */
+@media (max-width:1080px){
+  .hero, .about{grid-template-columns:1fr; padding:0}
+  .hero-figure{order:-1}
+  .container{padding:120px 5vw 70px}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:200px}
+}
+@media (max-width:700px){
+  header{padding:14px 4vw}
+  .brand{font-size:1.05rem}
+  .nav-compact{display:none}
+  .container{padding:110px 4vw 50px}
+  .portfolio-grid{grid-template-columns:1fr; grid-auto-rows:170px}
+  .hero h1{font-size:1.9rem}
+}
+
+/* scroll reveal simple */
+.reveal{
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity .55s var(--easing), transform .55s var(--easing);
+}
+.revealed{
+  opacity:1;
+  transform:none;
+}
   </style>
 </head>
 <body>
   <header>
-    <div class="logo">Anne Sofie</div>
-    <nav>
-      <ul>
-        <li class="nav-link" data-key="about"><span data-lang="da">Om mig</span><span data-lang="en" style="display:none;">About</span></li>
-        <li class="nav-link" data-key="portfolio"><span data-lang="da">Portfolio</span><span data-lang="en" style="display:none;">Portfolio</span></li>
-        <li class="nav-link" data-key="skills"><span data-lang="da">Kompetencer</span><span data-lang="en" style="display:none;">Skills</span></li>
-        <li class="nav-link" data-key="contact"><span data-lang="da">Kontakt</span><span data-lang="en" style="display:none;">Contact</span></li>
-      </ul>
-      <div class="lang-switch">
-        <button id="dansk" class="active">Dansk</button> | 
-        <button id="english">English</button>
+    <div class="brand">Anne Sofie</div>
+    <nav aria-label="Main navigation">
+      <div class="links" role="navigation" aria-hidden="false">
+        <button class="nav-link" data-key="about"><span data-lang="da">Om mig</span><span data-lang="en" style="display:none">About</span></button>
+        <button class="nav-link" data-key="portfolio"><span data-lang="da">Portfolio</span><span data-lang="en" style="display:none">Portfolio</span></button>
+        <button class="nav-link" data-key="skills"><span data-lang="da">Kompetencer</span><span data-lang="en" style="display:none">Skills</span></button>
+        <button class="nav-link" data-key="contact"><span data-lang="da">Kontakt</span><span data-lang="en" style="display:none">Contact</span></button>
+      </div>
+      <div class="lang-switch" aria-label="Language switch">
+        <button id="dansk" class="active" aria-pressed="true">Dansk</button>
+        <button id="english" aria-pressed="false">English</button>
       </div>
     </nav>
   </header>
-  <main>
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-content">
-        <div class="hero-text" data-lang="da">
-          <h1>Kreativ Marketingkoordinator med grafisk sans</h1>
-          <p>
-            Bringer visuel styrke og kreativitet til moderne brands.<br>
-            Redigeret til at matche 2-Connects atmosfære med internationalt udsyn og designfølsomhed.
-          </p>
-          <a href="#contact" class="cta-btn">Kontakt mig</a>
-        </div>
-        <div class="hero-text" data-lang="en" style="display:none;">
-          <h1>Creative Marketing Coordinator with Graphic Flair</h1>
-          <p>
-            Bringing visual strength and creativity to modern brands.<br>
-            Edited to reflect 2-Connect's international scope and design sensibility.
-          </p>
-          <a href="#contact" class="cta-btn">Contact Me</a>
-        </div>
-        <div class="hero-img">
-          <!-- Profile photo placeholder -->
-          <img src="profile.jpg" alt="Anne Sofie" />
-        </div>
-      </div>
-    </section>
-    <!-- About Section -->
-    <section id="about">
-      <div class="about-img">
-        <img src="profile-detail.jpg" alt="About Anne Sofie" />
-      </div>
-      <div class="about-text" data-lang="da">
-        <h2>Om mig</h2>
-        <p>
-          Jeg er marketingkoordinator med stærke grafiske kompetencer, passion for visuel kommunikation og flair for kreativ content produktion.  
-          Jeg trives med mange bolde i luften og har erfaring fra både online og offline kampagner.
-        </p>
-        <ul>
-          <li>Erfaren med Adobe Creative Suite og digital/print design</li>
-          <li>Struktureret, idérig og engageret</li>
-          <li>Teamplayer med international mindset</li>
-          <li>Trives med ansvar for koordinering og event management</li>
-        </ul>
-      </div>
-      <div class="about-text" data-lang="en" style="display:none;">
-        <h2>About</h2>
-        <p>
-          I am a marketing coordinator with strong graphic skills, a passion for visual communication, and a flair for creative content production.  
-          I thrive juggling many tasks and have experience from both online and offline campaigns.
-        </p>
-        <ul>
-          <li>Experienced with Adobe Creative Suite and digital/print design</li>
-          <li>Structured, creative, and dedicated</li>
-          <li>Team player with an international mindset</li>
-          <li>Skilled in coordination and event management</li>
-        </ul>
-      </div>
-    </section>
-    <!-- Skills Section -->
-    <section id="skills">
-      <div data-lang="da">
-        <h2>Kompetencer</h2>
-        <div class="skills-grid">
-          <div class="skill-card">
-            <span class="skill-icon">🎨</span>
-            <h3>Grafisk design</h3>
-            <p>SoMe, kampagner, print, showroom</p>
-          </div>
-          <div class="skill-card">
-            <span class="skill-icon">🗂</span>
-            <h3>Koordinering</h3>
-            <p>Planlægning, projektstyring, event management</p>
-          </div>
-          <div class="skill-card">
-            <span class="skill-icon">💡</span>
-            <h3>Kreativitet</h3>
-            <p>Idéudvikling, trendspotting, SOME-kommunikation</p>
-          </div>
-          <div class="skill-card">
-            <span class="skill-icon">✍️</span>
-            <h3>Tekstforfatning</h3>
-            <p>Dansk og engelsk tone-of-voice, branding</p>
-          </div>
-        </div>
-      </div>
-      <div data-lang="en" style="display:none;">
-        <h2>Skills</h2>
-        <div class="skills-grid">
-          <div class="skill-card">
-            <span class="skill-icon">🎨</span>
-            <h3>Graphic Design</h3>
-            <p>Social media, campaigns, print, showroom</p>
-          </div>
-          <div class="skill-card">
-            <span class="skill-icon">🗂</span>
-            <h3>Coordination</h3>
-            <p>Planning, project management, event execution</p>
-          </div>
-          <div class="skill-card">
-            <span class="skill-icon">💡</span>
-            <h3>Creativity</h3>
-            <p>Ideation, trend spotting, SoMe communication</p>
-          </div>
-          <div class="skill-card">
-            <span class="skill-icon">✍️</span>
-            <h3>Copywriting</h3>
-            <p>Danish and English tone-of-voice, branding</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Portfolio Section -->
-    <section id="portfolio">
-      <div data-lang="da">
-        <h2>Portfolio</h2>
-        <div class="portfolio-grid">
-          <div class="portfolio-item">
-            <img src="portfolio1.jpg" alt="Kampagneeksempel">
-            <p>Kampagne for showroom</p>
-          </div>
-          <div class="portfolio-item">
-            <img src="portfolio2.jpg" alt="SoMe grafik">
-            <p>SoMe grafik</p>
-          </div>
-          <div class="portfolio-item">
-            <img src="portfolio3.jpg" alt="Event foto">
-            <p>Eventfoto, kundeevent</p>
-          </div>
-        </div>
-      </div>
-      <div data-lang="en" style="display:none;">
-        <h2>Portfolio</h2>
-        <div class="portfolio-grid">
-          <div class="portfolio-item">
-            <img src="portfolio1.jpg" alt="Campaign example">
-            <p>Showroom campaign</p>
-          </div>
-          <div class="portfolio-item">
-            <img src="portfolio2.jpg" alt="Social media graphic">
-            <p>Social media graphic</p>
-          </div>
-          <div class="portfolio-item">
-            <img src="portfolio3.jpg" alt="Event photo">
-            <p>Event photo, client event</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Contact Section -->
-    <section id="contact">
-      <div data-lang="da">
-        <h2>Kontakt</h2>
-        <form>
-          <input type="text" name="name" placeholder="Navn">
-          <input type="email" name="email" placeholder="Email">
-          <textarea name="message" rows="5" placeholder="Din besked"></textarea>
-          <button type="submit">Send besked</button>
-        </form>
-        <p>Ikast, Danmark · <a href="mailto:email@example.com">email@example.com</a></p>
-        <div class="social-links">
-          <a href="#"><img alt="LinkedIn" src="linkedin.svg"></a>
-          <a href="#"><img alt="Instagram" src="instagram.svg"></a>
-        </div>
-      </div>
-      <div data-lang="en" style="display:none;">
-        <h2>Contact</h2>
-        <form>
-          <input type="text" name="name" placeholder="Name">
-          <input type="email" name="email" placeholder="Email">
-          <textarea name="message" rows="5" placeholder="Your message"></textarea>
-          <button type="submit">Send Message</button>
-        </form>
-        <p>Ikast, Denmark · <a href="mailto:email@example.com">email@example.com</a></p>
-        <div class="social-links">
-          <a href="#"><img alt="LinkedIn" src="linkedin.svg"></a>
-          <a href="#"><img alt="Instagram" src="instagram.svg"></a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div data-lang="da">
-      &copy; 2025 Anne Sofie. Alle rettigheder forbeholdes.
-    </div>
-    <div data-lang="en" style="display:none;">
-      &copy; 2025 Anne Sofie. All rights reserved.
-    </div>
-  </footer>
-  <script>
-    // Language switcher logic
-    function setLanguage(lang) {
-      document.querySelectorAll('[data-lang]').forEach(function(el) {
-        el.style.display = (el.getAttribute('data-lang') === lang) ? '' : 'none';
-      });
-      document.getElementById('dansk').classList.toggle('active', lang === 'da');
-      document.getElementById('english').classList.toggle('active', lang === 'en');
-    }
-    document.getElementById('dansk').addEventListener('click', function() { setLanguage('da'); });
-    document.getElementById('english').addEventListener('click', function() { setLanguage('en'); });
-    // Ensure default language on load
-    setLanguage('da');
 
-    // Anchor navigation scrolling
-    document.querySelectorAll('.nav-link').forEach(function(link) {
-      link.addEventListener('click', function() {
-        var key = link.getAttribute('data-key');
-        document.getElementById(key).scrollIntoView({ behavior: 'smooth' });
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="intro reveal" data-lang="da">
+        <h1>Kreativ marketingkoordinator — visuel styrke og ro i kaos</h1>
+        <p class="lead">Jeg kombinerer grafisk håndværk, strategisk koordinering og kreativ indholdsskabelse for at løfte brands både online og i fysiske rum.</p>
+        <div class="cta-row">
+          <a href="#contact" class="btn">Kontakt mig</a>
+          <a href="#portfolio" class="btn secondary">Se arbejde</a>
+        </div>
+      </div>
+
+      <div class="intro reveal" data-lang="en" style="display:none">
+        <h1>Creative marketing coordinator — visual clarity with a creative edge</h1>
+        <p class="lead">I blend graphic craft, project coordination and creative content production to elevate brands online and offline.</p>
+        <div class="cta-row">
+          <a href="#contact" class="btn">Contact</a>
+          <a href="#portfolio" class="btn secondary">View work</a>
+        </div>
+      </div>
+
+      <figure class="hero-figure reveal" aria-hidden="false">
+        <img class="profile" src="profile.jpg" alt="Anne Sofie — portrait">
+      </figure>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about reveal">
+      <div class="about-card">
+        <h2 data-lang="da">Om mig</h2>
+        <h2 data-lang="en" style="display:none">About</h2>
+
+        <div data-lang="da">
+          <p style="margin-top:6px; color:var(--muted-text)">Jeg arbejder tværfagligt med grafisk design, kampagnestyring og eventkoordination. Fra idé til færdigt materiale — online såvel som på print og i showroomet.</p>
+          <div class="skills-grid" style="margin-top:18px">
+            <div class="skill-pill">
+              <h4>Grafisk design</h4>
+              <p>Adobe-pakken, layout til kampagner, SoMe og print</p>
+            </div>
+            <div class="skill-pill">
+              <h4>Koordinering</h4>
+              <p>Projektstyring, messer og kundeevents</p>
+            </div>
+            <div class="skill-pill">
+              <h4>Content & SoMe</h4>
+              <p>Strategi, trendspotting, redaktionel opbygning</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-lang="en" style="display:none">
+          <p style="margin-top:6px; color:var(--muted-text)">I work across disciplines with graphic design, campaign management and event coordination. From concept to finished material — online as well as in print and showrooms.</p>
+          <div class="skills-grid" style="margin-top:18px">
+            <div class="skill-pill">
+              <h4>Graphic Design</h4>
+              <p>Adobe suite, layouts for campaigns, social & print</p>
+            </div>
+            <div class="skill-pill">
+              <h4>Coordination</h4>
+              <p>Project management, trade shows and client events</p>
+            </div>
+            <div class="skill-pill">
+              <h4>Content & Social</h4>
+              <p>Strategy, trendspotting, editorial planning</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-figure" aria-hidden="true">
+        <img src="profile-detail.jpg" alt="">
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="portfolio reveal">
+      <h2 data-lang="da">Portfolio</h2>
+      <h2 data-lang="en" style="display:none">Portfolio</h2>
+
+      <div class="portfolio-grid" aria-live="polite">
+        <a class="portfolio-item span-2" href="#" aria-label="Project 1">
+          <img src="portfolio1.jpg" alt="Projekt 1">
+          <div class="portfolio-caption"><span data-lang="da">Showroom kampagne</span><span data-lang="en" style="display:none">Showroom campaign</span></div>
+        </a>
+        <a class="portfolio-item" href="#" aria-label="Project 2">
+          <img src="portfolio2.jpg" alt="Projekt 2">
+          <div class="portfolio-caption"><span data-lang="da">SoMe-koncept</span><span data-lang="en" style="display:none">Social media concept</span></div>
+        </a>
+        <a class="portfolio-item" href="#" aria-label="Project 3">
+          <img src="portfolio3.jpg" alt="Projekt 3">
+          <div class="portfolio-caption"><span data-lang="da">Event og kundeevent</span><span data-lang="en" style="display:none">Event & client event</span></div>
+        </a>
+        <a class="portfolio-item" href="#" aria-label="Project 4">
+          <img src="portfolio4.jpg" alt="Projekt 4">
+          <div class="portfolio-caption"><span data-lang="da">Merch & emballage</span><span data-lang="en" style="display:none">Merch & packaging</span></div>
+        </a>
+        <a class="portfolio-item" href="#" aria-label="Project 5">
+          <img src="portfolio5.jpg" alt="Projekt 5">
+          <div class="portfolio-caption"><span data-lang="da">Fotoshoot / styling</span><span data-lang="en" style="display:none">Photoshoot / styling</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact reveal">
+      <div class="contact-card" aria-labelledby="contact-heading">
+        <h2 id="contact-heading"><span data-lang="da">Kontakt</span><span data-lang="en" style="display:none">Contact</span></h2>
+
+        <div data-lang="da">
+          <form action="#" onsubmit="event.preventDefault(); alert('Sendt (demo)');">
+            <input name="name" placeholder="Navn" required>
+            <input name="email" type="email" placeholder="Email" required>
+            <textarea name="message" rows="5" placeholder="Din besked" required></textarea>
+            <button type="submit">Send besked</button>
+          </form>
+          <p style="margin-top:8px;color:var(--muted-text)">Ikast, Danmark · <a href="mailto:email@example.com">email@example.com</a></p>
+        </div>
+
+        <div data-lang="en" style="display:none">
+          <form action="#" onsubmit="event.preventDefault(); alert('Sent (demo)');">
+            <input name="name" placeholder="Name" required>
+            <input name="email" type="email" placeholder="Email" required>
+            <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+          <p style="margin-top:8px;color:var(--muted-text)">Ikast, Denmark · <a href="mailto:email@example.com">email@example.com</a></p>
+        </div>
+      </div>
+
+      <aside style="min-width:260px;flex:0 0 260px">
+        <div style="background:#fff;padding:20px;border-radius:12px;box-shadow: 0 10px 30px rgba(12,12,12,0.04);">
+          <strong style="display:block;margin-bottom:8px">Quick links</strong>
+          <nav style="display:flex;flex-direction:column;gap:8px">
+            <a href="mailto:email@example.com" style="color:var(--text);text-decoration:none">email@example.com</a>
+            <a href="#" style="color:var(--text);text-decoration:none">LinkedIn</a>
+            <a href="#" style="color:var(--text);text-decoration:none">Instagram</a>
+          </nav>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer>
+    <div><span data-lang="da">© 2025 Anne Sofie — Alle rettigheder forbeholdes.</span><span data-lang="en" style="display:none">© 2025 Anne Sofie — All rights reserved.</span></div>
+  </footer>
+
+  <script>
+    /* Language toggle */
+    (function(){
+      const setLang = (lang) => {
+        document.querySelectorAll('[data-lang]').forEach(el => {
+          if(el.getAttribute('data-lang') === lang) el.style.display = '';
+          else el.style.display = 'none';
+        });
+        document.getElementById('dansk').classList.toggle('active', lang==='da');
+        document.getElementById('english').classList.toggle('active', lang==='en');
+        document.getElementById('dansk').setAttribute('aria-pressed', lang==='da');
+        document.getElementById('english').setAttribute('aria-pressed', lang==='en');
+      };
+      document.getElementById('dansk').addEventListener('click', ()=>setLang('da'));
+      document.getElementById('english').addEventListener('click', ()=>setLang('en'));
+      setLang('da');
+    })();
+
+    /* Smooth scroll nav */
+    document.querySelectorAll('.nav-link').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        const key = btn.getAttribute('data-key');
+        const el = document.getElementById(key);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
       });
     });
+
+    /* Simple scroll reveal */
+    (function(){
+      const revealEls = document.querySelectorAll('.reveal');
+      const onScroll = () => {
+        const windowBottom = window.scrollY + window.innerHeight;
+        revealEls.forEach(el=>{
+          if(el.classList.contains('revealed')) return;
+          const rect = el.getBoundingClientRect();
+          const elTop = rect.top + window.scrollY;
+          if(windowBottom - 80 > elTop){
+            el.classList.add('revealed');
+          }
+        });
+      };
+      window.addEventListener('scroll', onScroll, {passive:true});
+      window.addEventListener('load', onScroll);
+      onScroll();
+    })();
   </script>
 </body>
 </html>
