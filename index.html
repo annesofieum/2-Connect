@@ -1,434 +1,370 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="da">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Anne Sofie — Marketingkoordinator / Creative Portfolio</title>
+  <title>Anne Sofie — Creative Marketing Coordinator</title>
 
-  <!-- Fonts: editorial serif + neutral sans -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Fonts: editorial serif + modern variable sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root{
-      --bg:#fff;
-      --muted:#F6F6F6;
-      --text:#111214;
-      --muted-text:#6b7076;
-      --accent:#C59A6E; /* warm editorial accent */
-      --max-width:1200px;
-      --radius:12px;
-      --easing:cubic-bezier(.2,.9,.25,1);
+      --bg:#faf8f5;
+      --contrast:#0f1112;
+      --muted:#6f7579;
+      --accent:#9b6b3e; /* warm, change to brand color */
+      --glass: rgba(255,255,255,0.6);
+      --max:1200px;
+      --e: cubic-bezier(.2,.9,.25,1);
     }
     *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-      line-height:1.45;
-      -webkit-font-feature-settings: "kern";
+    html,body{height:100%; margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial; color:var(--contrast); background:var(--bg); -webkit-font-smoothing:antialiased;}
+    img{max-width:100%; display:block}
+
+    /* Custom lightweight cursor spotlight */
+    .cursor {
+      position: fixed;
+      pointer-events: none;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      transform: translate(-50%,-50%);
+      mix-blend-mode: multiply;
+      background: radial-gradient(circle at 40% 35%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.12) 20%, rgba(0,0,0,0.08) 60%, rgba(0,0,0,0.2) 100%);
+      z-index: 9999;
+      transition: width .22s var(--e), height .22s var(--e), opacity .12s var(--e);
+      opacity:0.95;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 8px 30px rgba(12,12,12,0.08);
+      backdrop-filter: blur(2px);
     }
 
     /* Header */
     header{
-      position:fixed;
-      inset:0 auto auto 0;
-      left:0;
-      right:0;
-      top:0;
+      position: fixed;
+      top:0; left:0; right:0;
       display:flex;
-      align-items:center;
       justify-content:space-between;
-      padding:20px 6vw;
-      background:rgba(255,255,255,0.7);
+      align-items:center;
+      padding:18px 6vw;
+      z-index:50;
+      background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.28));
+      border-bottom:1px solid rgba(15,17,18,0.04);
       backdrop-filter: blur(6px);
-      z-index:40;
-      border-bottom:1px solid rgba(17,18,20,0.04);
     }
     .brand{
-      font-family:"Playfair Display", serif;
+      font-family: "Playfair Display", serif;
+      font-size:1.15rem;
       font-weight:700;
-      font-size:1.25rem;
-      color:var(--text);
-      letter-spacing:0.6px;
+      color:var(--contrast);
+      letter-spacing:0.4px;
     }
-    nav{
-      display:flex;
+    nav{display:flex; align-items:center; gap:20px}
+    .nav-links{display:flex; gap:18px; align-items:center}
+    .nav-links button{background:none;border:0;padding:6px 8px;color:var(--muted);font-weight:700;cursor:pointer; font-size:0.95rem}
+    .nav-links button:hover{color:var(--contrast); transform:translateY(-2px)}
+    .lang-toggle{margin-left:12px}
+    .lang-toggle button{background:none;border:0;font-weight:700;color:var(--muted);cursor:pointer;padding:6px}
+    .lang-toggle button.active{color:var(--accent); text-decoration:underline}
+
+    main{max-width:var(--max); margin:0 auto; padding:120px 6vw 120px; position:relative}
+
+    /* SPLIT HERO */
+    .hero {
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:36px;
       align-items:center;
-      gap:28px;
+      min-height:78vh;
+      margin-bottom:48px;
     }
-    nav .links{display:flex; gap:22px; align-items:center;}
-    nav .links button{
-      background:none;
-      border:0;
-      color:var(--muted-text);
-      font-weight:600;
-      cursor:pointer;
-      padding:6px 0;
-      font-size:0.95rem;
-      transition:color .18s var(--easing), transform .18s var(--easing);
+
+    /* left: big editorial headline with animated layers */
+    .hero-left{position:relative; padding-right:2vw}
+    .kicker{font-size:0.95rem; color:var(--muted); font-weight:700; margin-bottom:14px; letter-spacing:1px}
+    .hero-title{
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.6rem, 7vw, 4rem);
+      line-height:0.95;
+      margin:0 0 18px 0;
+      color:var(--contrast);
+      transform-origin:left top;
     }
-    nav .links button:hover{color:var(--text); transform:translateY(-1px)}
-    .lang-switch{margin-left:14px; font-weight:700; color:var(--muted-text); font-size:0.95rem}
-    .lang-switch button{background:none;border:0;cursor:pointer;color:var(--muted-text);padding:4px 8px}
-    .lang-switch button.active{color:var(--accent); text-decoration:underline}
+    .hero-sub{max-width:60ch; color:var(--muted); font-size:1.05rem; margin-bottom:22px}
+    .hero-cta{display:flex; gap:14px; align-items:center}
+    .btn-primary{
+      background:var(--accent);
+      color:#fff;
+      padding:12px 18px;
+      border-radius:10px;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow: 0 12px 40px rgba(155,107,62,0.14);
+      transition: transform .18s var(--e);
+    }
+    .btn-ghost{background:transparent; border:1px solid rgba(15,17,18,0.06); padding:10px 14px; border-radius:10px; font-weight:700; color:var(--contrast)}
+    .btn-primary:hover{transform:translateY(-4px)}
 
-    /* Page container */
-    .container{max-width:var(--max-width); margin:0 auto; padding:140px 6vw 80px;}
+    /* subtle headline animated background band */
+    .hero-band{
+      position:absolute; right:-90px; top:22px;
+      width:420px; height:420px;
+      background: linear-gradient(135deg, rgba(155,107,62,0.08), rgba(155,107,62,0.02));
+      border-radius:32px;
+      transform: rotate(-6deg) translateZ(0);
+      filter: blur(10px);
+      pointer-events:none;
+      z-index:-1;
+    }
 
-/* HERO - editorial large */
-.hero{
-  display:grid;
-  grid-template-columns: 1fr 420px;
-  gap:48px;
-  align-items:center;
-  min-height:66vh;
-  position:relative;
-}
-.hero .intro{
-  max-width:760px;
-  align-self:center;
-}
-.hero h1{
-  font-family:"Playfair Display", serif;
-  font-weight:700;
-  font-size: clamp(2.4rem, 6.5vw, 4rem);
-  margin:0 0 18px 0;
-  line-height:1.02;
-  color:var(--text);
-  letter-spacing:-1px;
-}
-.hero p.lead{
-  font-size:1.05rem;
-  color:var(--muted-text);
-  max-width:62ch;
-  margin:0 0 26px 0;
-}
-.cta-row{display:flex; gap:18px; align-items:center;}
-.btn{
-  display:inline-flex; align-items:center; gap:10px;
-  background:var(--text); color:#fff; text-decoration:none;
-  padding:12px 18px; border-radius:10px; font-weight:600;
-  box-shadow: 0 8px 30px rgba(15,15,15,0.06);
-  transition:transform .18s var(--easing), box-shadow .18s var(--easing); 
-}
-.btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(17,18,20,0.06)}
-.btn:hover{transform:translateY(-3px); box-shadow:0 14px 40px rgba(15,15,15,0.08)}
+    /* right: layered profile with floating cards */
+    .hero-right{position:relative; display:flex; justify-content:center; align-items:flex-start}
+    .profile-wrap{position:relative; width:360px; height:360px}
+    .profile {
+      width:100%; height:100%; object-fit:cover; border-radius:18px;
+      box-shadow: 0 30px 80px rgba(13,13,13,0.16);
+      border:8px solid var(--bg);
+      transform: translateY(6px) rotate(-1deg);
+      transition: transform .35s var(--e);
+    }
+    .card-floating{
+      position:absolute;
+      background:#fff;
+      border-radius:14px;
+      padding:12px 14px;
+      box-shadow: 0 12px 36px rgba(12,12,12,0.08);
+      transform-origin:center;
+      transition: transform .22s var(--e);
+      font-size:0.93rem;
+    }
+    .float-a{right:-26px; top:12px; width:180px}
+    .float-b{left:-28px; bottom:18px; width:140px}
 
-.hero-figure{
-  position:relative;
-  align-self:start;
-  display:flex;
-  justify-content:center;
-  margin-top:12px;
-}
-.hero-figure .profile{
-  width:380px;
-  max-width:78%;
-  aspect-ratio:1/1;
-  object-fit:cover;
-  border-radius:18px;
-  box-shadow: 0 30px 80px rgba(12,12,12,0.12);
-  transform:translateY(6px) rotate(-1deg);
-  border:6px solid var(--bg);
-  display:block;
-}
+    /* ABOUT — asymmetric editorial section */
+    .about{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:36px;
+      align-items:start;
+      margin-bottom:44px;
+    }
+    .about-article{background:linear-gradient(180deg,#fff,#fbfbfb); padding:34px; border-radius:16px; box-shadow: 0 12px 48px rgba(12,12,12,0.06)}
+    .about-article h2{font-family:"Playfair Display",serif; font-size:1.85rem; margin:0 0 14px}
+    .about-article p{color:var(--muted); font-size:1.02rem}
+    .about-card{background:#fff;border-radius:14px;padding:18px;box-shadow: 0 12px 40px rgba(12,12,12,0.04)}
+    .about-list{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+    .about-list .item{font-weight:700;color:var(--contrast); font-size:0.98rem}
 
-/* About block - asymmetric editorial card */
-.about{
-  margin-top:36px;
-  display:grid;
-  grid-template-columns: 1fr 420px;
-  gap:36px;
-  align-items:start;
-}
-.about-card{
-  background:linear-gradient(180deg,#fff 0%, #FBFBFB 100%);
-  border-radius:18px;
-  padding:36px;
-  box-shadow: 0 20px 60px rgba(13,13,13,0.04);
-}
-.about-figure{
-  margin-top:-70px;
-  display:flex;
-  justify-content:center;
-}
-.about-figure img{
-  width:320px; max-width:92%;
-  border-radius:14px;
-  box-shadow: 0 18px 40px rgba(12,12,12,0.08);
-  transform:rotate(1deg);
-}
+    /* INNOVATIVE PORTFOLIO - horizontal draggable */
+    .portfolio {
+      margin-top:24px;
+    }
+    .portfolio-head{display:flex;align-items:center;justify-content:space-between; margin-bottom:14px}
+    .portfolio-scrollwrap{
+      overflow:hidden;
+      padding:10px 6px;
+    }
+    .portfolio-track{
+      display:flex;
+      gap:18px;
+      transition: transform .28s var(--e);
+      will-change:transform;
+      user-select:none;
+      cursor:grab;
+      padding-bottom:12px;
+    }
+    .portfolio-track:active{cursor:grabbing}
+    .proj{
+      min-width:320px;
+      height:420px;
+      background:#111;
+      border-radius:14px;
+      overflow:hidden;
+      position:relative;
+      flex:0 0 auto;
+      box-shadow: 0 14px 40px rgba(12,12,12,0.08);
+      transition: transform .22s var(--e), box-shadow .22s var(--e);
+    }
+    .proj img{width:100%; height:100%; object-fit:cover; transform:scale(1.05); transition: transform .45s var(--e), filter .45s var(--e)}
+    .proj:hover{transform:translateY(-8px) scale(1.02); box-shadow: 0 28px 80px rgba(12,12,12,0.12)}
+    .proj:hover img{transform:scale(1.12); filter:none}
+    .proj-caption{position:absolute; left:18px; bottom:18px; color:#fff; text-shadow:0 10px 28px rgba(6,6,6,0.6); font-weight:700}
+    /* masonry variation: highlight large */
+    .proj.large{height:520px; min-width:420px}
 
-/* Skills - editorial badges */
-.skills-grid{
-  display:flex;
-  gap:18px;
-  margin-top:22px;
-  flex-wrap:wrap;
-}
-.skill-pill{
-  background:#fff;
-  border-radius:12px;
-  padding:14px 18px;
-  box-shadow: 0 6px 26px rgba(12,12,12,0.04);
-  min-width:180px;
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.skill-pill h4{margin:0;font-size:1rem;color:var(--text);font-weight:700}
-.skill-pill p{margin:0;color:var(--muted-text);font-size:0.96rem}
+    /* CONTACT: editorial card + side quick links */
+    .contact{display:flex; gap:28px; margin-top:38px; flex-wrap:wrap}
+    .contact-form{flex:1; min-width:300px; background:#fff; padding:24px; border-radius:12px; box-shadow:0 12px 40px rgba(12,12,12,0.04)}
+    .contact-form input, .contact-form textarea{width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(12,12,12,0.06); margin-bottom:12px}
+    .contact-side{min-width:220px; flex:0 0 220px}
 
-/* Portfolio - editorial large tiles */
-.portfolio{
-  margin-top:46px;
-}
-.portfolio-grid{
-  display:grid;
-  grid-template-columns: repeat(3,1fr);
-  grid-auto-rows: 220px;
-  gap:22px;
-}
-.portfolio-item{
-  position:relative;
-  overflow:hidden;
-  border-radius:14px;
-  background:#111;
-  display:block;
-  cursor:pointer;
-  transition:transform .22s var(--easing), box-shadow .22s var(--easing);
-  box-shadow: 0 8px 30px rgba(12,12,12,0.06);
-}
-.portfolio-item:hover{transform:translateY(-6px) scale(1.01); box-shadow: 0 24px 80px rgba(12,12,12,0.12)}
-.portfolio-item img{
-  width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.03);
-  transition:transform .35s var(--easing), filter .35s var(--easing);
-  filter:grayscale(8%); 
-}
-.portfolio-item:hover img{transform:scale(1.08); filter:none}
-.portfolio-caption{
-  position:absolute;
-  left:16px; bottom:16px; right:16px;
-  color:#fff; font-weight:700;
-  text-shadow: 0 6px 22px rgba(10,10,10,0.6);
-  font-size:1.05rem;
-  line-height:1.06;
-}
-/* masonry variation (some items span) */
-.portfolio-grid .span-2{grid-column:span 2; grid-row: span 2;}
+    footer{margin-top:60px; text-align:center; color:var(--muted); padding-bottom:40px}
 
-/* Contact block */
-.contact{
-  margin-top:56px;
-  display:flex;
-  gap:34px;
-  align-items:flex-start;
-  flex-wrap:wrap;
-}
-.contact-card{
-  background:#fafafa;
-  padding:28px;
-  border-radius:14px;
-  box-shadow: 0 10px 40px rgba(12,12,12,0.04);
-  min-width:320px;
-  flex:1;
-}
-.contact-card form{display:flex; flex-direction:column; gap:12px}
-.contact-card input, .contact-card textarea{
-  padding:12px 14px; border-radius:8px; border:1px solid rgba(17,18,20,0.06); font-size:1rem;
-  background:white;
-}
-.contact-card button{margin-top:6px; width:fit-content; padding:10px 18px; border-radius:10px; background:var(--accent); color:#fff; border:0; font-weight:700; cursor:pointer}
+    /* responsive */
+    @media (max-width:1100px){
+      .hero{grid-template-columns:1fr; padding-bottom:12px}
+      .hero-right{order:-1; margin-bottom:18px}
+      .about{grid-template-columns:1fr; gap:22px}
+    }
+    @media (max-width:700px){
+      main{padding:110px 5vw 70px}
+      .portfolio-track{gap:12px}
+      .proj{min-width:86vw; height:54vh}
+      .proj.large{min-width:92vw; height:64vh}
+    }
 
-/* Footer */
-footer{margin-top:72px; padding:42px 6vw; text-align:center; color:var(--muted-text); font-size:0.95rem; border-top:1px solid rgba(17,18,20,0.04)}
-
-/* small screens */
-@media (max-width:1080px){
-  .hero, .about{grid-template-columns:1fr; padding:0}
-  .hero-figure{order:-1}
-  .container{padding:120px 5vw 70px}
-  .portfolio-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:200px}
-}
-@media (max-width:700px){
-  header{padding:14px 4vw}
-  .brand{font-size:1.05rem}
-  .nav-compact{display:none}
-  .container{padding:110px 4vw 50px}
-  .portfolio-grid{grid-template-columns:1fr; grid-auto-rows:170px}
-  .hero h1{font-size:1.9rem}
-}
-
-/* scroll reveal simple */
-.reveal{
-  opacity:0;
-  transform:translateY(12px);
-  transition:opacity .55s var(--easing), transform .55s var(--easing);
-}
-.revealed{
-  opacity:1;
-  transform:none;
-}
+    /* subtle reveal */
+    .reveal{opacity:0; transform:translateY(22px); transition:opacity .66s var(--e), transform .66s var(--e)}
+    .reveal.visible{opacity:1; transform:none}
   </style>
 </head>
 <body>
+  <!-- custom spotlight cursor -->
+  <div class="cursor" id="spotlight" aria-hidden="true"></div>
+
   <header>
     <div class="brand">Anne Sofie</div>
-    <nav aria-label="Main navigation">
-      <div class="links" role="navigation" aria-hidden="false">
+    <nav>
+      <div class="nav-links" role="navigation" aria-label="Main">
         <button class="nav-link" data-key="about"><span data-lang="da">Om mig</span><span data-lang="en" style="display:none">About</span></button>
         <button class="nav-link" data-key="portfolio"><span data-lang="da">Portfolio</span><span data-lang="en" style="display:none">Portfolio</span></button>
-        <button class="nav-link" data-key="skills"><span data-lang="da">Kompetencer</span><span data-lang="en" style="display:none">Skills</span></button>
         <button class="nav-link" data-key="contact"><span data-lang="da">Kontakt</span><span data-lang="en" style="display:none">Contact</span></button>
       </div>
-      <div class="lang-switch" aria-label="Language switch">
+      <div class="lang-toggle" aria-hidden="false">
         <button id="dansk" class="active" aria-pressed="true">Dansk</button>
         <button id="english" aria-pressed="false">English</button>
       </div>
     </nav>
   </header>
 
-  <main class="container">
+  <main>
     <!-- HERO -->
-    <section class="hero">
-      <div class="intro reveal" data-lang="da">
-        <h1>Kreativ marketingkoordinator — visuel styrke og ro i kaos</h1>
-        <p class="lead">Jeg kombinerer grafisk håndværk, strategisk koordinering og kreativ indholdsskabelse for at løfte brands både online og i fysiske rum.</p>
-        <div class="cta-row">
-          <a href="#contact" class="btn">Kontakt mig</a>
-          <a href="#portfolio" class="btn secondary">Se arbejde</a>
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-left reveal" data-lang="da">
+        <div class="kicker">Marketingkoordinator — Visuelt fokus</div>
+        <h1 class="hero-title">Jeg skaber ro i kreativt kaos</h1>
+        <p class="hero-sub">Kombinerer grafisk håndværk, kampagnestyring og event-koordinering for at løfte et brands visuelle identitet — online, i print og i showroom.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn-primary">Kontakt mig</a>
+          <a href="#portfolio" class="btn-ghost">Se arbejdet</a>
         </div>
       </div>
 
-      <div class="intro reveal" data-lang="en" style="display:none">
-        <h1>Creative marketing coordinator — visual clarity with a creative edge</h1>
-        <p class="lead">I blend graphic craft, project coordination and creative content production to elevate brands online and offline.</p>
-        <div class="cta-row">
-          <a href="#contact" class="btn">Contact</a>
-          <a href="#portfolio" class="btn secondary">View work</a>
+      <div class="hero-right reveal" aria-hidden="false">
+        <div class="profile-wrap" role="img" aria-label="Portrait of Anne Sofie">
+          <img class="profile" src="profile.jpg" alt="Portrait">
+          <div class="card-floating float-a">
+            <div style="font-weight:700">Adobe Suite</div>
+            <div style="font-size:0.86rem;color:var(--muted)">Photoshop • InDesign • Illustrator</div>
+          </div>
+          <div class="card-floating float-b">
+            <div style="font-weight:700">Events & Messes</div>
+            <div style="font-size:0.86rem;color:var(--muted)">Koordinering • Logistik</div>
+          </div>
         </div>
       </div>
 
-      <figure class="hero-figure reveal" aria-hidden="false">
-        <img class="profile" src="profile.jpg" alt="Anne Sofie — portrait">
-      </figure>
+      <div class="hero-band" aria-hidden="true"></div>
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="about reveal">
-      <div class="about-card">
-        <h2 data-lang="da">Om mig</h2>
-        <h2 data-lang="en" style="display:none">About</h2>
-
+    <section id="about" class="about reveal" aria-labelledby="about-heading">
+      <article class="about-article">
+        <h2 id="about-heading"><span data-lang="da">Om mig</span><span data-lang="en" style="display:none">About</span></h2>
         <div data-lang="da">
-          <p style="margin-top:6px; color:var(--muted-text)">Jeg arbejder tværfagligt med grafisk design, kampagnestyring og eventkoordination. Fra idé til færdigt materiale — online såvel som på print og i showroomet.</p>
-          <div class="skills-grid" style="margin-top:18px">
-            <div class="skill-pill">
-              <h4>Grafisk design</h4>
-              <p>Adobe-pakken, layout til kampagner, SoMe og print</p>
-            </div>
-            <div class="skill-pill">
-              <h4>Koordinering</h4>
-              <p>Projektstyring, messer og kundeevents</p>
-            </div>
-            <div class="skill-pill">
-              <h4>Content & SoMe</h4>
-              <p>Strategi, trendspotting, redaktionel opbygning</p>
-            </div>
+          <p>Jeg arbejder konceptuelt og visuelt — fra idé til udførelse. Min erfaring omfatter produktfotos, showroom-opbygning, SoMe-kampagner og samarbejde med leverandører i Asien.</p>
+          <div class="about-list">
+            <div class="item">Grafisk produktion & layout</div>
+            <div class="item">Koordination af fotoshoots</div>
+            <div class="item">Messeopbygning og events</div>
           </div>
         </div>
-
         <div data-lang="en" style="display:none">
-          <p style="margin-top:6px; color:var(--muted-text)">I work across disciplines with graphic design, campaign management and event coordination. From concept to finished material — online as well as in print and showrooms.</p>
-          <div class="skills-grid" style="margin-top:18px">
-            <div class="skill-pill">
-              <h4>Graphic Design</h4>
-              <p>Adobe suite, layouts for campaigns, social & print</p>
-            </div>
-            <div class="skill-pill">
-              <h4>Coordination</h4>
-              <p>Project management, trade shows and client events</p>
-            </div>
-            <div class="skill-pill">
-              <h4>Content & Social</h4>
-              <p>Strategy, trendspotting, editorial planning</p>
-            </div>
+          <p>I work conceptually and visually — from idea to execution. Experience includes product shoots, showroom setups, social campaigns and supplier collaboration in Asia.</p>
+          <div class="about-list">
+            <div class="item">Graphic production & layout</div>
+            <div class="item">Photoshoot coordination</div>
+            <div class="item">Trade show builds & events</div>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="about-figure" aria-hidden="true">
-        <img src="profile-detail.jpg" alt="">
-      </div>
+      <aside class="about-card" aria-hidden="true">
+        <img src="profile-detail.jpg" alt="" style="border-radius:10px; width:100%; display:block; margin-bottom:12px">
+        <div style="font-weight:700; margin-bottom:6px">Kort fakta</div>
+        <div style="color:var(--muted); font-size:0.95rem">
+          Ikast · 10 rejsedage/år · Dansk & Engelsk
+        </div>
+      </aside>
     </section>
 
-    <!-- PORTFOLIO -->
-    <section id="portfolio" class="portfolio reveal">
-      <h2 data-lang="da">Portfolio</h2>
-      <h2 data-lang="en" style="display:none">Portfolio</h2>
+    <!-- PORTFOLIO - draggable horizontal -->
+    <section id="portfolio" class="portfolio reveal" aria-labelledby="portfolio-heading">
+      <div class="portfolio-head">
+        <h2 id="portfolio-heading"><span data-lang="da">Portfolio</span><span data-lang="en" style="display:none">Portfolio</span></h2>
+        <div style="color:var(--muted); font-size:0.95rem"><span data-lang="da">Træk →</span><span data-lang="en" style="display:none">Drag →</span></div>
+      </div>
 
-      <div class="portfolio-grid" aria-live="polite">
-        <a class="portfolio-item span-2" href="#" aria-label="Project 1">
-          <img src="portfolio1.jpg" alt="Projekt 1">
-          <div class="portfolio-caption"><span data-lang="da">Showroom kampagne</span><span data-lang="en" style="display:none">Showroom campaign</span></div>
-        </a>
-        <a class="portfolio-item" href="#" aria-label="Project 2">
-          <img src="portfolio2.jpg" alt="Projekt 2">
-          <div class="portfolio-caption"><span data-lang="da">SoMe-koncept</span><span data-lang="en" style="display:none">Social media concept</span></div>
-        </a>
-        <a class="portfolio-item" href="#" aria-label="Project 3">
-          <img src="portfolio3.jpg" alt="Projekt 3">
-          <div class="portfolio-caption"><span data-lang="da">Event og kundeevent</span><span data-lang="en" style="display:none">Event & client event</span></div>
-        </a>
-        <a class="portfolio-item" href="#" aria-label="Project 4">
-          <img src="portfolio4.jpg" alt="Projekt 4">
-          <div class="portfolio-caption"><span data-lang="da">Merch & emballage</span><span data-lang="en" style="display:none">Merch & packaging</span></div>
-        </a>
-        <a class="portfolio-item" href="#" aria-label="Project 5">
-          <img src="portfolio5.jpg" alt="Projekt 5">
-          <div class="portfolio-caption"><span data-lang="da">Fotoshoot / styling</span><span data-lang="en" style="display:none">Photoshoot / styling</span></div>
-        </a>
+      <div class="portfolio-scrollwrap" id="scrollwrap" tabindex="0" aria-label="Portfolio carousel">
+        <div class="portfolio-track" id="track">
+          <a class="proj large" href="#" aria-label="Projekt 1">
+            <img src="portfolio1.jpg" alt="Projekt 1">
+            <div class="proj-caption"><span data-lang="da">Showroom kampagne</span><span data-lang="en" style="display:none">Showroom campaign</span></div>
+          </a>
+          <a class="proj" href="#" aria-label="Projekt 2">
+            <img src="portfolio2.jpg" alt="Projekt 2">
+            <div class="proj-caption"><span data-lang="da">SoMe koncept</span><span data-lang="en" style="display:none">Social concept</span></div>
+          </a>
+          <a class="proj" href="#" aria-label="Projekt 3">
+            <img src="portfolio3.jpg" alt="Projekt 3">
+            <div class="proj-caption"><span data-lang="da">Event & kunde</span><span data-lang="en" style="display:none">Event & client</span></div>
+          </a>
+          <a class="proj" href="#" aria-label="Projekt 4">
+            <img src="portfolio4.jpg" alt="Projekt 4">
+            <div class="proj-caption"><span data-lang="da">Merch & emballage</span><span data-lang="en" style="display:none">Merch & packaging</span></div>
+          </a>
+          <a class="proj" href="#" aria-label="Projekt 5">
+            <img src="portfolio5.jpg" alt="Projekt 5">
+            <div class="proj-caption"><span data-lang="da">Fotoshoot styling</span><span data-lang="en" style="display:none">Photoshoot styling</span></div>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="contact reveal">
-      <div class="contact-card" aria-labelledby="contact-heading">
-        <h2 id="contact-heading"><span data-lang="da">Kontakt</span><span data-lang="en" style="display:none">Contact</span></h2>
+    <section id="contact" class="contact reveal" aria-labelledby="contact-heading">
+      <div class="contact-form">
+        <div style="font-weight:700; margin-bottom:8px"><span data-lang="da">Kontakt</span><span data-lang="en" style="display:none">Contact</span></div>
 
         <div data-lang="da">
-          <form action="#" onsubmit="event.preventDefault(); alert('Sendt (demo)');">
+          <form action="#" onsubmit="event.preventDefault(); alert('Demo: besked sendt')">
             <input name="name" placeholder="Navn" required>
             <input name="email" type="email" placeholder="Email" required>
             <textarea name="message" rows="5" placeholder="Din besked" required></textarea>
-            <button type="submit">Send besked</button>
+            <button type="submit" style="background:var(--accent); color:#fff; border:0; padding:10px 16px; border-radius:10px; font-weight:700">Send besked</button>
           </form>
-          <p style="margin-top:8px;color:var(--muted-text)">Ikast, Danmark · <a href="mailto:email@example.com">email@example.com</a></p>
         </div>
 
         <div data-lang="en" style="display:none">
-          <form action="#" onsubmit="event.preventDefault(); alert('Sent (demo)');">
+          <form action="#" onsubmit="event.preventDefault(); alert('Demo: message sent')">
             <input name="name" placeholder="Name" required>
             <input name="email" type="email" placeholder="Email" required>
             <textarea name="message" rows="5" placeholder="Your message" required></textarea>
-            <button type="submit">Send Message</button>
+            <button type="submit" style="background:var(--accent); color:#fff; border:0; padding:10px 16px; border-radius:10px; font-weight:700">Send Message</button>
           </form>
-          <p style="margin-top:8px;color:var(--muted-text)">Ikast, Denmark · <a href="mailto:email@example.com">email@example.com</a></p>
         </div>
+
+        <div style="margin-top:10px; color:var(--muted)"><strong>Ikast</strong> · <a href="mailto:email@example.com">email@example.com</a></div>
       </div>
 
-      <aside style="min-width:260px;flex:0 0 260px">
-        <div style="background:#fff;padding:20px;border-radius:12px;box-shadow: 0 10px 30px rgba(12,12,12,0.04);">
-          <strong style="display:block;margin-bottom:8px">Quick links</strong>
+      <aside class="contact-side">
+        <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 12px 30px rgba(12,12,12,0.04)">
+          <div style="font-weight:700;margin-bottom:8px">Quick</div>
           <nav style="display:flex;flex-direction:column;gap:8px">
-            <a href="mailto:email@example.com" style="color:var(--text);text-decoration:none">email@example.com</a>
-            <a href="#" style="color:var(--text);text-decoration:none">LinkedIn</a>
-            <a href="#" style="color:var(--text);text-decoration:none">Instagram</a>
+            <a href="#" style="text-decoration:none;color:var(--contrast)">LinkedIn</a>
+            <a href="#" style="text-decoration:none;color:var(--contrast)">Instagram</a>
+            <a href="#" style="text-decoration:none;color:var(--contrast)">Download CV</a>
           </nav>
         </div>
       </aside>
@@ -437,16 +373,15 @@ footer{margin-top:72px; padding:42px 6vw; text-align:center; color:var(--muted-t
   </main>
 
   <footer>
-    <div><span data-lang="da">© 2025 Anne Sofie — Alle rettigheder forbeholdes.</span><span data-lang="en" style="display:none">© 2025 Anne Sofie — All rights reserved.</span></div>
+    <div style="max-width:var(--max); margin:0 auto; padding:18px 6vw; color:var(--muted)"> <span data-lang="da">© 2025 Anne Sofie — Alle rettigheder forbeholdes.</span><span data-lang="en" style="display:none">© 2025 Anne Sofie — All rights reserved.</span></div>
   </footer>
 
   <script>
-    /* Language toggle */
+    // Language toggle
     (function(){
       const setLang = (lang) => {
-        document.querySelectorAll('[data-lang]').forEach(el => {
-          if(el.getAttribute('data-lang') === lang) el.style.display = '';
-          else el.style.display = 'none';
+        document.querySelectorAll('[data-lang]').forEach(el=>{
+          el.style.display = (el.getAttribute('data-lang')===lang) ? '' : 'none';
         });
         document.getElementById('dansk').classList.toggle('active', lang==='da');
         document.getElementById('english').classList.toggle('active', lang==='en');
@@ -458,32 +393,124 @@ footer{margin-top:72px; padding:42px 6vw; text-align:center; color:var(--muted-t
       setLang('da');
     })();
 
-    /* Smooth scroll nav */
+    // Smooth anchor scroll
     document.querySelectorAll('.nav-link').forEach(btn=>{
-      btn.addEventListener('click', e=>{
-        const key = btn.getAttribute('data-key');
-        const el = document.getElementById(key);
+      btn.addEventListener('click', ()=> {
+        const id = btn.getAttribute('data-key');
+        const el = document.getElementById(id);
         if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
       });
     });
 
-    /* Simple scroll reveal */
+    // Simple reveal on scroll
     (function(){
-      const revealEls = document.querySelectorAll('.reveal');
-      const onScroll = () => {
-        const windowBottom = window.scrollY + window.innerHeight;
-        revealEls.forEach(el=>{
-          if(el.classList.contains('revealed')) return;
-          const rect = el.getBoundingClientRect();
-          const elTop = rect.top + window.scrollY;
-          if(windowBottom - 80 > elTop){
-            el.classList.add('revealed');
-          }
+      const items = document.querySelectorAll('.reveal');
+      const reveal = () => {
+        const bottom = window.scrollY + window.innerHeight;
+        items.forEach(i=>{
+          if(i.classList.contains('visible')) return;
+          const top = i.getBoundingClientRect().top + window.scrollY;
+          if(bottom - 80 > top) i.classList.add('visible');
         });
       };
-      window.addEventListener('scroll', onScroll, {passive:true});
-      window.addEventListener('load', onScroll);
-      onScroll();
+      window.addEventListener('scroll', reveal, {passive:true});
+      window.addEventListener('resize', reveal);
+      window.addEventListener('load', reveal);
+      reveal();
+    })();
+
+    // Draggable horizontal portfolio
+    (function(){
+      const track = document.getElementById('track');
+      let isDown=false, startX=0, scrollLeft=0;
+
+      track.addEventListener('pointerdown', (e)=>{
+        isDown = true;
+        track.setPointerCapture(e.pointerId);
+        startX = e.clientX;
+        scrollLeft = track.scrollLeft || 0;
+        track.style.cursor = 'grabbing';
+      });
+      ['pointerup','pointercancel'].forEach(ev=>{
+        track.addEventListener(ev, (e)=>{
+          isDown=false; track.releasePointerCapture && track.releasePointerCapture(e.pointerId);
+          track.style.cursor = 'grab';
+        });
+      });
+      track.addEventListener('pointermove', (e)=>{
+        if(!isDown) return;
+        const dx = (startX - e.clientX);
+        track.scrollLeft = scrollLeft + dx;
+      });
+
+      // Touch support inertial: allow horizontal wheel scroll
+      track.addEventListener('wheel', (e)=>{
+        if(Math.abs(e.deltaX) < Math.abs(e.deltaY)) {
+          // vertical scroll -> translate to horizontal when shift pressed? preserve default
+          return;
+        }
+        e.preventDefault();
+        track.scrollLeft += e.deltaY + e.deltaX;
+      }, {passive:false});
+    })();
+
+    // Card tilt effect (mouse move) for profile and cards
+    (function(){
+      const wrap = document.querySelector('.profile-wrap');
+      if(!wrap) return;
+      wrap.addEventListener('mousemove', (e)=>{
+        const r = wrap.getBoundingClientRect();
+        const cx = r.left + r.width/2;
+        const cy = r.top + r.height/2;
+        const dx = (e.clientX - cx) / r.width;
+        const dy = (e.clientY - cy) / r.height;
+        const rotX = dy * -6;
+        const rotY = dx * 10;
+        const profile = wrap.querySelector('.profile');
+        if(profile) profile.style.transform = `translateY(6px) rotate(-1deg) perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        wrap.querySelectorAll('.card-floating').forEach((c,i)=>{
+          const tx = dx * (i===0 ? -6 : 6);
+          const ty = dy * (i===0 ? -6 : 6);
+          c.style.transform = `translate(${tx}px, ${ty}px)`;
+        });
+      });
+      wrap.addEventListener('mouseleave', ()=>{
+        const profile = wrap.querySelector('.profile');
+        if(profile) profile.style.transform = `translateY(6px) rotate(-1deg)`;
+        wrap.querySelectorAll('.card-floating').forEach(c=> c.style.transform = 'translate(0,0)');
+      });
+    })();
+
+    // Spotlight cursor follow and enlarge on interactive elements
+    (function(){
+      const spotlight = document.getElementById('spotlight');
+      document.addEventListener('mousemove', (e)=>{
+        spotlight.style.left = e.clientX + 'px';
+        spotlight.style.top = e.clientY + 'px';
+      });
+      // enlarge on hover of interactive elements
+      const interactive = document.querySelectorAll('a, button, .proj, input, textarea');
+      interactive.forEach(el=>{
+        el.addEventListener('mouseenter', ()=> {
+          spotlight.style.width = '220px';
+          spotlight.style.height = '220px';
+        });
+        el.addEventListener('mouseleave', ()=> {
+          spotlight.style.width = '120px';
+          spotlight.style.height = '120px';
+        });
+      });
+    })();
+
+    // Accessibility: enable keyboard horizontal scroll for portfolio
+    (function(){
+      const wrapper = document.getElementById('scrollwrap');
+      if(wrapper){
+        wrapper.addEventListener('keydown', (e)=>{
+          if(e.key === 'ArrowRight') wrapper.querySelector('#track').scrollLeft += 240;
+          if(e.key === 'ArrowLeft') wrapper.querySelector('#track').scrollLeft -= 240;
+        });
+      }
     })();
   </script>
 </body>
